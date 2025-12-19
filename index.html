@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>رسالة خاصة</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Tahoma", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      padding: 25px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff5f9e;
+      color: white;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #ffb3c7;
+      display: none;
+    }
+
+    .message {
+      display: none;
+      animation: fadeIn 1.2s ease;
+      line-height: 1.9;
+      font-size: 17px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- صفحة كلمة السر -->
+  <div class="container" id="lockPage">
+    <h2>🔐 كلمة السر</h2>
+    <input type="password" id="passwordInput" placeholder="اكتب كلمة السر">
+    <button onclick="checkPassword()">افتح</button>
+    <div class="error" id="errorMsg">كلمة السر غلط… جرّب تاني 🤍</div>
+  </div>
+
+  <!-- صفحة الرسالة -->
+  <div class="container message" id="messagePage">
+    <h2>🤍</h2>
+    <p>
+      <!-- ✨ غيّر الكلام هنا ✨ -->
+      ي مروتي 💗
+      عايز أقولك حاجة من قلبي .. أنا بحبك بجد، ومقدرش أشوفك زعلانة انتي أغلى شخص عندي، وكل لحظة حلوة في حياتي ليها طعم لأنك موجودة ** انتي سبب فرحتي وضحكتي وكل لحظة سعادة بعيشها بحبك أكثر مما أقدر أعبر بالكلام
+
+      <br><br>
+
+      وجودك في حياتي مريح  
+      وضحكتك بتخلّي اليوم أخف  
+      وأنا حابب إنك تفضلي دايمًا هنا  
+
+      <br><br>
+
+      الرسالة دي ليكي إنتِ  
+      مخصوص… ومن قلبي
+    </p>
+  </div>
+
+  <script>
+    // 🔑 غيّر كلمة السر هنا (حروف + أرقام)
+    const correctPassword = "Marwty";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value;
+      const error = document.getElementById("errorMsg");
+
+      if (input === correctPassword) {
+        document.getElementById("lockPage").style.display = "none";
+        document.getElementById("messagePage").style.display = "block";
+      } else {
+        error.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
